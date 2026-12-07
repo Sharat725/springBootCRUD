@@ -1,6 +1,10 @@
 package com.jsp.springBoot_CRUD.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,5 +21,20 @@ public class StudentController {
 	@PostMapping("/save")
 	public Student save(@RequestBody Student s) {
 		return service.saveStudent(s);
+	}
+	
+	@PostMapping("/saveall")
+	public List<Student> saveAll(@RequestBody List<Student> s){
+		return service.saveAllStudents(s);
+	}
+	
+	@GetMapping("/findall")
+	public List<Student> findAll(){
+		return service.studentFindAll();
+	}
+	
+	@GetMapping("/findById/{id}")
+	public Student findById(@PathVariable int id) {
+		return service.findById(id);
 	}
 }
