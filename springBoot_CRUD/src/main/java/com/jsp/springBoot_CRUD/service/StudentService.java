@@ -46,12 +46,28 @@ public class StudentService {
 		return repo.save(s);
 	}
 	
-	//to update partialy
+	//to update partially
 	public Student partialUpdate(int id,Student edited) {
 		Student existing = findById(id);
 		existing.setAge(edited.getAge());
 		existing.setMarks(edited.getMarks());
 		return repo.save(existing);
+	}
+	
+	//to deleteById
+	public void deleteById(int id) {
+			repo.deleteById(id);
+	}
+	
+	//to delete
+	public void delete(int id) {
+		Student s=findById(id);
+		repo.delete(s);
+	}
+	
+	//to deleteAll
+	public void deleteAll() {
+		repo.deleteAll();
 	}
 
 }

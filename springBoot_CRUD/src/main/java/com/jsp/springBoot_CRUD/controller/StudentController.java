@@ -3,6 +3,7 @@ package com.jsp.springBoot_CRUD.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -48,5 +49,20 @@ public class StudentController {
 	@PatchMapping("/partial/{id}")
 	public Student partialUpdate(@PathVariable int id, @RequestBody Student s) {
 		return service.partialUpdate(id, s);
+	}
+	
+	@DeleteMapping("/deletbyid/{id}")
+	public void deleteById(@PathVariable int id) {
+		service.deleteById(id);
+	}
+	
+	@DeleteMapping("/delete/{id}")
+	public void delete(@PathVariable int id) {
+		service.delete(id);
+	}
+	
+	@DeleteMapping("/deleteall")
+	public void deleteAll() {
+		service.deleteAll();
 	}
 }
