@@ -5,6 +5,8 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import com.jsp.springBoot_CRUD.entity.Student;
 import com.jsp.springBoot_CRUD.respo.StudentRepo;
@@ -30,6 +32,7 @@ public class StudentService {
 		return repo.findAll();
 	}
 	
+	//to findById
 	public Student findById(int id) {
 		Optional<Student> s=repo.findById(id);
 		if(s.isPresent()) {
@@ -38,5 +41,17 @@ public class StudentService {
 		return null;
 	}
 	
+	//to update completely
+	public Student update(Student s) {
+		return repo.save(s);
+	}
+	
+	//to update partialy
+	public Student partialUpdate(int id,Student edited) {
+		Student existing = findById(id);
+		existing.setAge(edited.getAge());
+		existing.setMarks(edited.getMarks());
+		return repo.save(existing);
+	}
 
 }
