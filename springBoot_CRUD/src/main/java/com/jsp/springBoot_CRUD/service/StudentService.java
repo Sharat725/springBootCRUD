@@ -69,5 +69,20 @@ public class StudentService {
 	public void deleteAll() {
 		repo.deleteAll();
 	}
+	
+	//findByName
+	public List<Student> findByName(String name){
+		return repo.findByName(name);
+	}
+	
+	//findByMarks
+	public List<Student> findByMarks(double min,double max){
+		return repo.findByMarksBetween(min, max);
+	}
+	
+	//findGreaterMarks
+	public List<Student> findGreaterMarks(double marks){
+		return repo.findByMarksGreaterThan(marks);
+	}
 
 }

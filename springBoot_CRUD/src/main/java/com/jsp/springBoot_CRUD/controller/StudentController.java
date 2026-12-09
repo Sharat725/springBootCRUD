@@ -65,4 +65,19 @@ public class StudentController {
 	public void deleteAll() {
 		service.deleteAll();
 	}
+	
+	@GetMapping("/find/{name}")
+	public List<Student> findByname(@PathVariable String name){
+		return service.findByName(name);
+	}
+	
+	@GetMapping("/marks/{min}/{max}")
+	public List<Student> findByMarks(@PathVariable double min,@PathVariable double max){
+		return service.findByMarks(min, max);
+	}
+	
+	@GetMapping("/marks/{marks}")
+	public List<Student> findGreaterMarks(@PathVariable double marks){
+		return service.findGreaterMarks(marks);
+	}
 }
