@@ -84,5 +84,10 @@ public class StudentService {
 	public List<Student> findGreaterMarks(double marks){
 		return repo.findByMarksGreaterThan(marks);
 	}
+	
+	//custom query
+	public List<Student> findByNameAndMarksGreater(String name,double marks){
+		return repo.findByNameAndMarksGreaterThan(name, marks);
+	}
 
 }

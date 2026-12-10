@@ -80,4 +80,9 @@ public class StudentController {
 	public List<Student> findGreaterMarks(@PathVariable double marks){
 		return service.findGreaterMarks(marks);
 	}
+	
+	@GetMapping("/find/{name}/{marks}")
+	public List<Student> findByNameAndMarks(@PathVariable String name, @PathVariable double marks){
+		return service.findByNameAndMarksGreater(name, marks);
+	}
 }
