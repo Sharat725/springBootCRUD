@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.jsp.springBoot_CRUD.entity.Student;
 import com.jsp.springBoot_CRUD.service.StudentService;
 
+import jakarta.validation.Valid;
+
 @RestController
 public class StudentController {
 	
@@ -22,7 +24,7 @@ public class StudentController {
 	StudentService service;
 	
 	@PostMapping("/save")
-	public Student save(@RequestBody Student s) {
+	public Student save(@Valid @RequestBody Student s) {
 		return service.saveStudent(s);
 	}
 	
