@@ -20,6 +20,7 @@ public class Student {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
 	
+	
 	@NotBlank(message = "name Should Be Empty")
 	@Size(min=3,max=20, message="name Should have the length between 3 to 20")
 	private String name;

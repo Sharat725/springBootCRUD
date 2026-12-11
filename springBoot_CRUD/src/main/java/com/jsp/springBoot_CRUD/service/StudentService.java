@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import com.jsp.springBoot_CRUD.entity.Student;
+import com.jsp.springBoot_CRUD.exception.StudentNotFound;
 import com.jsp.springBoot_CRUD.respo.StudentRepo;
 
 @Service
@@ -38,7 +39,7 @@ public class StudentService {
 		if(s.isPresent()) {
 			return s.get();
 		}
-		return null;
+		throw new StudentNotFound();
 	}
 	
 	//to update completely
