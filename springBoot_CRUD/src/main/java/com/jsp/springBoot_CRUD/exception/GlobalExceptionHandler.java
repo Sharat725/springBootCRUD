@@ -16,4 +16,5 @@ public class GlobalExceptionHandler {
 	public String methodArgumentVE(MethodArgumentNotValidException e) {
 		return e.getFieldError().getDefaultMessage();
 	}
+	
 }
