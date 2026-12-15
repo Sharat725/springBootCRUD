@@ -16,6 +16,7 @@ public class EmailService {
 	@Autowired
 	OtpGenerator generate;
 	
+	//email sending
 	public String sendEmail(String setTo, String sub, String body) {
 		SimpleMailMessage message = new SimpleMailMessage();
 		String otp=generate.generateOtp();
@@ -25,5 +26,16 @@ public class EmailService {
 		message.setText(body+" "+otp);
 		sender.send(message);
 		return "mail send successfully";
+	}
+	
+	//otp sending
+	public String sendOtp(String setTo, String otp) {
+		SimpleMailMessage message = new SimpleMailMessage();
+		message.setFrom("sharatkumarhulli201@gmail.com");
+		message.setTo(setTo);
+		message.setSubject("Otp sent Successfully");
+		message.setText("Otp is"+" "+otp);
+		sender.send(message);
+		return "otp send successfully";
 	}
 }

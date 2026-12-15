@@ -44,4 +44,6 @@ public class Student {
 	@Positive(message = "mobile number should be positive")
 	@Pattern(regexp = "^[0-9]{10}$")
 	private String mobile;
+	
+	private String otp;
 }
