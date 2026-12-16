@@ -27,13 +27,36 @@ public class StudentService {
 //	public Student saveStudent(Student student) {
 //		return repo.save(student);
 //	}
+	
+//	public Student saveStudent(Student student) {
+//		String otp=generator.generateOtp();
+//		student.setOtp(otp);
+//		Student s= repo.save(student);
+//		emailService.sendOtp(s.getEmail(), otp);
+//		return s;
+//	}
+	
 	public Student saveStudent(Student student) {
 		String otp=generator.generateOtp();
 		student.setOtp(otp);
+		if(repo.existsByEmail(student.getEmail())) {
+			throw new RuntimeException("Student already Exist");
+		}
 		Student s= repo.save(student);
 		emailService.sendOtp(s.getEmail(), otp);
 		return s;
 	}
+	
+	public String verify(int id, String otp) {
+		Student s = findById(id);
+		if(s.getOtp()!=null && s.getOtp().equals(otp)) {
+			s.setOtp("verified");
+			repo.save(s);
+			return "Verified Successfully";
+		}
+		return "Not verified";
+	}
+	
 	
 	//to insert multiple student details
 	public List<Student> saveAllStudents(List<Student> s){

@@ -96,4 +96,9 @@ public class StudentController {
 	public String sendEmail(@PathVariable String setTo,@PathVariable String sub,@PathVariable String body) {
 		return es.sendEmail(setTo, sub, body);
 	}
+	
+	@GetMapping("/verify/{id}/{otp}")
+    public String verifyOtp(@PathVariable int id,@PathVariable String otp) {
+    	return service.verify(id, otp);
+    }
 }

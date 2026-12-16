@@ -19,5 +19,5 @@ public interface StudentRepo extends JpaRepository<Student, Integer> {
 	@Query("select s from Student s where s.name=:name AND s.marks>:marks")
 	List<Student> findByNameAndMarksGreaterThan(@Param("name") String name, @Param("marks") double marks);
 	
-	
+	boolean existsByEmail(String email);
 }
