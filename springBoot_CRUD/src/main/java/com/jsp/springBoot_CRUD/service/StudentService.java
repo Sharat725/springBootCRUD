@@ -36,11 +36,26 @@ public class StudentService {
 //		return s;
 //	}
 	
+//	public Student saveStudent(Student student) {
+//		String otp=generator.generateOtp();
+//		student.setOtp(otp);
+//		if(repo.existsByEmail(student.getEmail())) {
+//			throw new RuntimeException("Student already Exist");
+//		}
+//		Student s= repo.save(student);
+//		emailService.sendOtp(s.getEmail(), otp);
+//		return s;
+//	}
+	
 	public Student saveStudent(Student student) {
-		String otp=generator.generateOtp();
-		student.setOtp(otp);
+		
 		if(repo.existsByEmail(student.getEmail())) {
 			throw new RuntimeException("Student already Exist");
+		}
+		String otp=generator.generateOtp();
+		student.setOtp(otp);
+		if(student.getAddress()!=null) {
+			student.getAddress().setStudent(student);
 		}
 		Student s= repo.save(student);
 		emailService.sendOtp(s.getEmail(), otp);
