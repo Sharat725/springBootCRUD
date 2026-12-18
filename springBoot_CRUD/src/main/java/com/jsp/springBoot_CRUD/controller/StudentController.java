@@ -27,9 +27,9 @@ public class StudentController {
 	@Autowired
 	EmailService es;
 	
-	@PostMapping("/save")
-	public Student save(@Valid @RequestBody Student s) {
-		return service.saveStudent(s);
+	@PostMapping("/save/{dname}")
+	public Student save(@PathVariable String dname, @Valid @RequestBody Student s) {
+		return service.saveStudent(dname,s);
 	}
 	
 	@PostMapping("/saveall")

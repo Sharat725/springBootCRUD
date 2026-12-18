@@ -6,8 +6,10 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.jsp.springBoot_CRUD.entity.Department;
 import com.jsp.springBoot_CRUD.entity.Student;
 import com.jsp.springBoot_CRUD.exception.StudentNotFound;
+import com.jsp.springBoot_CRUD.respo.DepartmentRepo;
 import com.jsp.springBoot_CRUD.respo.StudentRepo;
 import com.jsp.springBoot_CRUD.util.OtpGenerator;
 
@@ -22,6 +24,9 @@ public class StudentService {
 	
 	@Autowired
 	EmailService emailService;
+	
+	@Autowired
+	DepartmentRepo dRepo;
 	
 	//to insert single student details
 //	public Student saveStudent(Student student) {
@@ -47,11 +52,32 @@ public class StudentService {
 //		return s;
 //	}
 	
-	public Student saveStudent(Student student) {
-		
+//	public Student saveStudent(Student student) {
+//		
+//		if(repo.existsByEmail(student.getEmail())) {
+//			throw new RuntimeException("Student already Exist");
+//		}
+//		String otp=generator.generateOtp();
+//		student.setOtp(otp);
+//		if(student.getAddress()!=null) {
+//			student.getAddress().setStudent(student);
+//		}
+//		Student s= repo.save(student);
+//		emailService.sendOtp(s.getEmail(), otp);
+//		return s;
+//	}
+	
+	public Student saveStudent(String dname, Student student) {
+		//verifying existing student
 		if(repo.existsByEmail(student.getEmail())) {
 			throw new RuntimeException("Student already Exist");
 		}
+		
+		//fetching department
+		Department department=dRepo.findByDname(dname).orElseThrow(()->new RuntimeException("Department not exist"));
+		student.setDepartment(department);
+		
+		//generate random Numbers
 		String otp=generator.generateOtp();
 		student.setOtp(otp);
 		if(student.getAddress()!=null) {
