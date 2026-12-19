@@ -1,5 +1,6 @@
 package com.jsp.springBoot_CRUD.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
@@ -60,5 +61,7 @@ public class Student {
 	private Address address;
 	
 	@ManyToOne
+	@JoinColumn
+	@JsonBackReference
 	private Department department;
 }

@@ -19,6 +19,11 @@ public class DepartmentController {
 	DepartmentService dService;
 	
 	@PostMapping("/save")
+	public Department saveDepartment(@RequestBody Department d) {
+		return dService.saveDepartment(d);
+	}
+	
+	@PostMapping("/saveall")
 	public List<Department> saveAllSepartments(@RequestBody List<Department> d){
 		return dService.saveAllDepartment(d);
 	}
